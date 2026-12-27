@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a31">
+<title>关系气象局 · Relationship Weather Station</title>
+<style>
+:root{--ink:#17243b;--muted:#718096;--paper:#f5f4f0;--blue:#203858;--line:rgba(35,55,82,.13);--gold:#c9a875;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.01em}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #8db8e8;outline-offset:3px}
+.shell{min-height:100vh;overflow:hidden;position:relative;background:radial-gradient(ellipse at 85% 5%,rgba(190,203,222,.34),transparent 35%),linear-gradient(145deg,#f7f6f2,#eceff1)}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:25px clamp(20px,6vw,84px);font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:#617087}
+.brand{display:flex;gap:11px;align-items:center;font-weight:700;color:#263b58}.brandmark{width:28px;height:28px;border:1px solid #9eafc3;border-radius:50%;display:grid;place-items:center;font-size:15px}
+main{max-width:1120px;margin:auto;padding:35px 24px 90px}
+.eyebrow{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#8795a6;font-weight:700}
+h1,h2,h3,p{margin-top:0}h1,h2,.serif{font-family:"Iowan Old Style","Baskerville","Songti SC",serif;font-weight:500}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center;padding:48px 0 60px}
+.hero h1{font-size:clamp(52px,7vw,88px);line-height:1.04;letter-spacing:-.055em;margin:18px 0 20px;color:#172943}
+.hero h1 span{display:block;font-size:.38em;letter-spacing:.17em;margin-top:18px;color:#8a9aaf;font-family:Inter,sans-serif;font-weight:400}
+.lead{font-family:"Songti SC",serif;font-size:19px;line-height:1.9;color:#586a80;max-width:480px}
+.meta{display:flex;gap:22px;flex-wrap:wrap;margin:28px 0;color:#8190a1;font-size:11px;letter-spacing:.12em}
+.primary{border:0;border-radius:3px;background:#203858;color:white;padding:15px 25px;letter-spacing:.08em;font-size:12px;box-shadow:0 10px 25px #20385822;transition:.2s}
+.primary:hover{background:#2d4d73;transform:translateY(-2px)}.ghost{border:1px solid #aab6c4;background:transparent;color:#344b68;padding:13px 20px;border-radius:3px;font-size:12px}
+.heroart{height:480px;position:relative;border-radius:48% 48% 4px 4px;overflow:hidden;background:linear-gradient(155deg,#182c4a 0%,#405b7c 43%,#a5b3c1 75%,#e5d9c8 100%);box-shadow:0 28px 60px #213a5a26}
+.heroart:before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff9df,#e8d7ad 34%,#d3c4ad 55%,transparent 57%);top:55px;left:50%;transform:translateX(-50%);opacity:.9;filter:blur(.2px)}
+.heroart:after{content:"";position:absolute;inset:48% -10% -10%;background:linear-gradient(170deg,#d4dce0aa,#263f5d 60%);clip-path:polygon(0 30%,18% 12%,40% 25%,63% 0,100% 22%,100% 100%,0 100%)}
+.cloud{position:absolute;background:#dce3e5aa;filter:blur(16px);border-radius:50%;height:75px;width:260px;z-index:2}.c1{top:230px;left:-40px}.c2{top:280px;right:-60px;width:330px}
+.orbit{position:absolute;z-index:3;left:50%;top:50%;width:82%;height:65%;transform:translate(-50%,-20%);border:1px solid #ffffff55;border-radius:50%;rotate:-22deg}
+.orbit:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#f5e6c8;top:14%;right:15%;box-shadow:0 0 18px 5px #f5e6c866}
+.artlabel{position:absolute;z-index:4;bottom:30px;left:30px;color:#fff;font-family:Georgia,serif;font-size:12px;letter-spacing:.2em}
+.introgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:5px 0 70px}
+.info{padding:22px;border-top:1px solid var(--line);background:#ffffff55}.info b{display:block;font-family:Georgia,serif;font-size:24px;font-weight:400;margin-bottom:8px}.info p{font-size:12px;color:#748397;line-height:1.8;margin:0}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:45px 0 22px}.sectionhead h2{font-size:34px;margin:8px 0 0}
+.typegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.type{background:#fff9;border:1px solid var(--line);padding:17px;min-height:132px;position:relative;overflow:hidden}
+.type .num{font-size:10px;color:#9ba8b6;letter-spacing:.15em}.type h3{font-family:Georgia,"Songti SC",serif;font-size:20px;font-weight:500;margin:9px 0 5px}.type p{font-size:11px;line-height:1.65;color:#7b899a;margin:0}
+.type:after{content:"";position:absolute;width:70px;height:70px;border-radius:50%;right:-28px;bottom:-30px;background:var(--tone);opacity:.13}
+.footer{border-top:1px solid var(--line);padding-top:25px;margin-top:65px;color:#8b97a5;font-size:10px;line-height:1.8}
+.gatewrap{max-width:560px;margin:clamp(45px,10vh,110px) auto 70px;padding:0 8px}.gatecard{background:#fffdf9;border:1px solid #e3e5e5;box-shadow:0 25px 70px #263d5810;padding:clamp(28px,6vw,54px);text-align:center;position:relative;overflow:hidden}.gateorb{width:112px;height:112px;border-radius:50%;margin:0 auto 28px;background:radial-gradient(circle at 35% 32%,#fff7df,#e8d7ad 38%,#9eafc3 72%,#344e70);box-shadow:0 0 0 14px #e9edf0,0 0 0 15px #dce3e8}.gatecard h1{font-size:clamp(36px,7vw,52px);margin:18px 0 12px;color:#20334e}.gatecopy{font-family:"Songti SC",serif;color:#718197;font-size:15px;line-height:1.9;margin:0 auto 25px;max-width:390px}.codeinput{width:100%;height:54px;border:1px solid #cbd4dc;background:#fff;text-align:center;font:inherit;font-size:16px;letter-spacing:.2em;color:#203858;border-radius:2px;outline:none}.codeinput:focus{border-color:#54769b;box-shadow:0 0 0 3px #54769b18}.gateform{display:grid;gap:12px;max-width:340px;margin:auto}.gateerror{min-height:18px;color:#a45d5d;font-size:11px}.gatenote{font-size:10px;color:#9aa5b2;line-height:1.8;margin-top:26px}.panel{max-width:760px;margin:20px auto 0;background:#fffdf9;border:1px solid #e3e5e5;box-shadow:0 25px 70px #263d5810;padding:clamp(22px,5vw,48px)}
+.progressline{height:3px;background:#e9edf0;margin:16px 0 28px}.progressline span{display:block;height:100%;background:#54769b;width:0;transition:width .3s}
+.qtop{display:flex;justify-content:space-between;align-items:center;color:#8c9aaa;font-size:11px;letter-spacing:.12em}
+.question{font-family:"Songti SC",serif;font-size:clamp(24px,4vw,34px);line-height:1.55;margin:25px 0 12px;color:#20334e}
+.scene{font-size:13px;color:#718197;line-height:1.9;margin-bottom:28px;white-space:pre-line}
+.answers{display:grid;gap:10px}.answer{border:1px solid #e0e5e9;background:#fff;text-align:left;padding:17px 18px;display:flex;gap:14px;align-items:flex-start;color:#43566e;line-height:1.7;font-size:13px;transition:.18s}
+.answer:hover{border-color:#829bb6;background:#f7f9fa}.answer.selected{border-color:#55799f;background:#eef3f7;color:#203858}
+.letter{font-family:Georgia,serif;color:#9aa9b8;font-size:15px;min-width:18px}
+.navrow{display:flex;justify-content:space-between;align-items:center;margin-top:28px}
+.small{font-size:10px;color:#9aa5b2;letter-spacing:.08em}
+.hide{display:none!important}
+.reporthead{background:linear-gradient(145deg,#142641,#304d6d 60%,#8499a8);color:#fff;padding:36px;position:relative;overflow:hidden;min-height:260px}
+.reporthead:before{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff44;border-radius:50%;right:-45px;top:-80px;box-shadow:0 0 0 24px #ffffff09,0 0 0 50px #ffffff08}
+.reporthead:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:#f2dfb9;right:80px;top:35px;opacity:.88;box-shadow:0 0 50px #f2dfb977}
+.reporthead>*{position:relative;z-index:2}.reporthead .eyebrow{color:#c5d1dc}.reporthead h1{font-size:54px;margin:17px 0 7px}.reporthead .subtitle{font-family:Georgia,serif;font-style:italic;color:#d6e0e7;font-size:18px}
+.reportbody{padding:28px;background:#fffdf9}.resultgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.stat{border:1px solid var(--line);padding:18px}.stat strong{font-family:Georgia,serif;font-size:30px;font-weight:400;display:block;margin-top:6px}
+.bars{display:grid;gap:13px;margin:20px 0}.barrow{display:grid;grid-template-columns:74px 1fr 42px;gap:10px;align-items:center;font-size:11px;color:#66788c}.bar{height:7px;background:#edf0f1}.bar i{display:block;height:100%;background:linear-gradient(90deg,#9aafc4,#385a7c)}
+.reportsection{padding:24px 0;border-top:1px solid var(--line)}.reportsection h2{font-size:25px;margin:7px 0 12px}.reportsection p{font-size:13px;line-height:2;color:#617187;margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.pill{border:1px solid #dce2e6;padding:7px 11px;color:#64768a;font-size:10px;letter-spacing:.06em}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.disclaimer{font-size:10px;color:#9aa4af;line-height:1.8;margin-top:25px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:25px;padding-top:25px}.heroart{height:330px;max-width:460px;width:100%;margin:auto}.introgrid{grid-template-columns:1fr}.typegrid{grid-template-columns:repeat(2,1fr)}.topbar{padding:18px 20px}main{padding-left:18px;padding-right:18px}.reporthead{padding:27px}.reporthead h1{font-size:44px}.reportbody{padding:22px}.sectionhead h2{font-size:29px}}
+@media(max-width:420px){.typegrid{grid-template-columns:1fr 1fr}.type{padding:13px;min-height:140px}.resultgrid{grid-template-columns:1fr 1fr}.question{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar"><div class="brand"><span class="brandmark">☾</span><span>关系气象局</span></div><div>RWS · FIELD NOTES Nº 012</div></header>
+<main>
+<section id="access">
+ <div class="gatewrap">
+  <div class="gatecard">
+   <div class="gateorb"></div>
+   <div class="eyebrow">PRIVATE ACCESS · RWS 012</div>
+   <h1>进入关系气象局</h1>
+   <p class="gatecopy">这是一份关于亲密关系的私人气象观测。请输入你的专属兑换码，开启本次情感气候检测。</p>
+   <form class="gateform" onsubmit="return redeemAccess(event)">
+    <input id="redeemInput" class="codeinput" type="text" placeholder="输入兑换码" autocomplete="off" autocapitalize="characters" aria-label="兑换码" />
+    <button class="primary" type="submit">验证并进入　→</button>
+    <div class="gateerror" id="gateError" aria-live="polite"></div>
+   </form>
+   <div class="gatenote">ACCESS BY INVITATION · 答题数据仅在当前浏览器计算</div>
+  </div>
+ </div>
+</section>
+<section id="home" class="hide">
+<div class="hero">
+ <div>
+  <div class="eyebrow">An emotional climate study · 2026</div>
+  <h1>关系<br>气象局<span>THE RELATIONSHIP WEATHER STATION</span></h1>
+  <p class="lead">每个人的心里，都有一场独特的天气。<br>用 30 个关系情境，观测你在亲密关系中的靠近、退潮、表达与自我保护。</p>
+  <div class="meta"><span>12 种情感气候</span><span>约 5–8 分钟</span><span>30 个情境采样</span></div>
+  <button class="primary" onclick="startTest()">开始气候检测　→</button>
+  <p class="small" style="margin-top:14px">无需注册 · 答案仅在当前浏览器计算 · 可随时重新测试</p>
+ </div>
+ <div class="heroart"><div class="cloud c1"></div><div class="cloud c2"></div><div class="orbit"></div><div class="artlabel">OBSERVE YOUR INNER WEATHER / 001</div></div>
+</div>
+<div class="introgrid">
+ <div class="info"><b>01 / Observe</b><p>从日常关系情境出发，不问标准答案，只记录你更自然的反应。</p></div>
+ <div class="info"><b>02 / Decode</b><p>十二种情感气候共同构成你的关系画像，主导倾向与辅助倾向同时呈现。</p></div>
+ <div class="info"><b>03 / Reflect</b><p>得到一份关于关系优势、敏感点与相处方式的个人气候报告。</p></div>
+</div>
+<div class="sectionhead"><div><div class="eyebrow">The twelve climates</div><h2>十二种情感气候</h2></div><div class="small">FOUR WEATHER SYSTEMS / 12 TYPES</div></div>
+<div class="typegrid" id="typegrid"></div>
+<div class="footer">关系气象局是一款娱乐与自我探索性质的原创情感人格游戏。结果用于引发思考，不构成心理诊断，也不能替代专业评估。题目与算法为原创设计。</div>
+</section>
+
+<section id="quiz" class="hide">
+ <div class="panel">
+  <div class="qtop"><span>RELATIONSHIP WEATHER / SAMPLING</span><span id="counter">01 / 30</span></div>
+  <div class="progressline"><span id="progress"></span></div>
+  <div class="eyebrow" id="category">情感采样 · 关系表达</div>
+  <h2 class="question" id="qtitle"></h2>
+  <div class="scene" id="qscene"></div>
+  <div class="answers" id="answers"></div>
+  <div class="navrow"><button class="ghost" id="prev" onclick="previousQuestion()">← 上一题</button><span class="small" id="autosave">选择最接近你自然反应的选项</span><button class="primary" id="next" onclick="nextQuestion()">下一题 →</button></div>
+ </div>
+</section>
+
+<section id="result" class="hide">
+ <div class="panel" style="padding:0;overflow:hidden">
+  <div class="reporthead"><div class="eyebrow">Personal climate archive · confidential</div><h1 id="rname">深海型</h1><div class="subtitle" id="ren">THE DEEP SEA</div><p id="tagline" style="max-width:420px;line-height:1.8;color:#e3eaf0;margin-top:18px"></p></div>
+  <div class="reportbody">
+   <div class="eyebrow">YOUR WEATHER PROFILE / 01</div>
+   <div class="resultgrid">
+    <div class="stat"><span class="small">主导气候 · DOMINANT</span><strong id="mainpct">36%</strong><span id="mainname" class="small">深海型</span></div>
+    <div class="stat"><span class="small">辅助气候 · SECONDARY</span><strong id="secondpct">24%</strong><span id="secondname" class="small">月蚀型</span></div>
+   </div>
+   <div class="reportsection"><div class="eyebrow">02 / CLIMATE DISTRIBUTION</div><h2>你的情感气候图谱</h2><div class="bars" id="bars"></div><div class="small">显示得分最高的六种气候；全部十二系参与最终占比计算。</div></div>
+   <div class="reportsection"><div class="eyebrow">03 / INNER LANDSCAPE</div><h2>你的关系画像</h2><p id="description"></p><div class="pills" id="traits"></div></div>
+   <div class="reportsection"><div class="eyebrow">04 / YOUR NATURAL ADVANTAGE</div><h2>关系中的优势</h2><p id="strength"></p></div>
+   <div class="reportsection"><div class="eyebrow">05 / WEATHER WARNING</div><h2>容易忽略的情感盲区</h2><p id="blind"></p></div>
+   <div class="reportsection"><div class="eyebrow">06 / CONNECTION FORECAST</div><h2>与你相处的提示</h2><p id="advice"></p></div>
+   <div class="reportsection"><div class="eyebrow">07 / TWO CLIMATES</div><h2>主辅人格的交汇</h2><p id="combo"></p></div>
+   <div class="actions"><button class="primary" onclick="window.print()">保存 / 打印报告</button><button class="ghost" onclick="copyResult()">复制结果摘要</button><button class="ghost" onclick="restart()">重新检测</button></div>
+   <p class="disclaimer">本测试为原创娱乐与自我探索工具。人格名称是文学化的关系倾向描述，不代表固定人格、临床诊断或科学测评结论。真实关系会受到情境、经历、沟通和双方选择影响。</p>
+  </div>
+ </div>
+</section>
+</main></div>
+<script>
+const types=[
+{id:'sun',n:'晴昼型',en:'THE SUNLIT',group:'光照系',tone:'#e6bd75',tag:'坦率而明亮，喜欢让在意变得可见。',desc:'你倾向于把喜欢表达出来。对你而言，关系里的温度需要被感受到，也需要被回应。你不太享受反复猜测，更愿意用直接的行动推动关系。',strength:'你带来清晰、热情和行动力。身边的人通常不必花太多力气猜测你的态度，你也愿意为关系创造积极的体验。',blind:'有时你会把及时回应理解为在意的证明。当对方表达节奏不同，你可能误以为热情正在减退。',advice:'保留你的坦率，也给对方不同的表达速度留出空间。明确表达需求，比用热度测试对方更有效。',traits:['坦率表达','主动靠近','重视回应']},
+{id:'mist',n:'暖雾型',en:'THE WARM MIST',group:'光照系',tone:'#d9b99c',tag:'温柔而细致，习惯把在意藏进照顾里。',desc:'你常常通过细节表达感情：记住偏好、留意情绪、在对方需要时出现。你不一定擅长说漂亮的话，但会认真经营日常中的小事。',strength:'你有很强的体察力和照顾能力，能够让关系拥有稳定、柔软的日常质感。',blind:'你可能期待自己的付出被自然看见，却不总是直接说出需要。久而久之，体贴也可能变成未被表达的委屈。',advice:'照顾别人时也把自己放进关系里。让对方知道什么会让你开心、什么会让你疲惫。',traits:['细节敏感','温柔照顾','行动表达']},
+{id:'storm',n:'雷暴型',en:'THE THUNDERSTORM',group:'光照系',tone:'#8b9db5',tag:'情绪有力量，爱与不满都来得鲜明。',desc:'你对关系的感受通常比较强烈。开心时热烈，失望时也不容易假装没事。你希望重要的问题被认真对待，而不是被轻轻带过。',strength:'你有表达真实感受的勇气，也愿意在关系出现问题时推动改变。你的热烈让关系不容易陷入冷漠。',blind:'情绪高涨时，表达可能比思考更快。你真正想传递的是在意，但对方接收到的有时是压力。',advice:'情绪值得被听见，也值得被好好翻译。先说发生了什么、自己感受如何，再说希望怎样改变。',traits:['情绪鲜明','表达直接','重视问题解决']},
+{id:'tide',n:'潮汐型',en:'THE TIDE',group:'水文系',tone:'#72a6c7',tag:'容易牵挂，关系的变化会牵动你的内心潮汐。',desc:'当一个人变得重要，你会自然地留意互动中的细微变化。对方的靠近让你安心，忽远忽近则容易让你反复思考。',strength:'你对关系变化敏锐，重视连接，也愿意投入时间和情感维护亲密感。',blind:'你可能把短暂的沉默放大成关系信号，让注意力被对方的即时反应牵着走。',advice:'在等待回应时，试着把注意力带回自己的生活。关系的稳定感不只来自对方，也来自你对自己的照顾。',traits:['关系敏感','重视连接','容易牵挂']},
+{id:'deep',n:'深海型',en:'THE DEEP SEA',group:'水文系',tone:'#527eaa',tag:'不轻易靠近，但一旦投入，就有很深的情感重量。',desc:'你需要时间确认一个人是否值得信任。你不一定频繁表达想念，却会记住重要细节，也认真看待承诺。你希望亲密关系有深度，而不是只有热闹。',strength:'你重视长期性、忠诚与真实连接。建立信任之后，你通常愿意稳定地投入，也不会轻易把关系当作消遣。',blind:'你有时太擅长独自消化情绪，让对方不知道你正在经历什么。沉默可能保护了自己，也让彼此错过理解的机会。',advice:'不必一次交出全部内心，但可以练习说出一小部分真实感受。让信任成为双向建造的过程。',traits:['慢热深情','重视承诺','内在丰沛']},
+{id:'fogsea',n:'雾海型',en:'THE MISTY SEA',group:'水文系',tone:'#9bb3bd',tag:'感受细腻却不总能说清，心事常停留在雾里。',desc:'你可能很早就察觉到自己的情绪，却需要更长时间才能弄明白它。面对重要关系，你有时会选择含蓄、回避或等待对方先理解。',strength:'你拥有细腻的感受力，能够注意到关系中不容易被说出的部分，也不急于给情绪下结论。',blind:'当表达变得模糊，别人可能无法准确理解你的期待。你希望被懂得，却可能没有给出足够线索。',advice:'把“你应该知道”换成“我想告诉你”。清楚表达不是破坏氛围，而是给关系一条更可靠的航线。',traits:['感受细腻','表达含蓄','需要理解']},
+{id:'aurora',n:'极光型',en:'THE AURORA',group:'天象系',tone:'#8b91c6',tag:'向往精神共鸣，希望被理解的不只是表面。',desc:'你容易被思想、审美、价值观和独特的交流方式吸引。比起形式上的热闹，你更在意两个人能否真正理解彼此的世界。',strength:'你重视精神交流，愿意探索彼此的想法，也能为关系带来新鲜视角和共同成长的空间。',blind:'你可能过度追求“完全懂我”的瞬间，而忽略稳定关系也需要普通、琐碎且不完美的日常。',advice:'珍惜深度交流，也允许亲密感在平凡生活里慢慢累积。理解不必每次都惊艳，也可以持续发生。',traits:['精神共鸣','好奇探索','重视价值观']},
+{id:'eclipse',n:'月蚀型',en:'THE ECLIPSE',group:'天象系',tone:'#9b91a8',tag:'外表克制而安静，内心却有自己的潮汐。',desc:'你习惯先观察，再决定是否表达。越是重要的关系，你越可能谨慎处理自己的情绪，不愿显得过度在意，也不想轻易失去主动。',strength:'你有较强的自我观察能力，遇到复杂情境时愿意先思考，不容易被一时情绪完全带走。',blind:'克制有时会被误读为冷淡。你可能希望对方主动靠近，却没有让对方知道自己其实期待回应。',advice:'适度表达在意并不等于失去边界。让对方看见真实的你，比维持永远无懈可击的形象更容易建立亲密。',traits:['情绪克制','观察谨慎','外冷内热']},
+{id:'star',n:'星轨型',en:'THE STAR ORBIT',group:'天象系',tone:'#a5afc4',tag:'保有自己的轨道，也认真选择同行的人。',desc:'你重视独立和个人节奏。亲密关系是生活的重要部分，但不应该吞没其他身份与兴趣。你希望彼此靠近，同时仍能拥有完整的自己。',strength:'你有较好的自我边界和独立生活能力，能够给关系留出呼吸空间，也尊重对方的自主性。',blind:'当你过于强调自我消化，可能让对方感到难以进入你的生活。独立不必意味着凡事都自己承担。',advice:'练习在保持边界的同时发出邀请。分享生活、提出共同计划，也是亲密的一部分。',traits:['独立自洽','边界清晰','尊重空间']},
+{id:'wind',n:'逐风型',en:'THE WAYFARER',group:'风场系',tone:'#9eafae',tag:'喜欢关系里的新鲜空气，不愿让爱变成束缚。',desc:'你容易被新的体验和共同探索吸引。你期待亲密，但也需要自由、变化与个人选择。对你而言，好的关系不是互相限制，而是一起拓宽生活。',strength:'你能为关系带来活力和开放性，愿意尝试新的相处方式，也不轻易把亲密等同于占有。',blind:'当关系进入重复、稳定的阶段，你可能误把平静理解为乏味，忽略了日常经营的价值。',advice:'自由与承诺并不矛盾。可以一起约定探索空间，也一起建立让彼此安心的稳定感。',traits:['热爱探索','重视自由','需要新鲜感']},
+{id:'kite',n:'风筝型',en:'THE KITE',group:'风场系',tone:'#a7b8c7',tag:'渴望被牵引，也希望手里始终握着自己的线。',desc:'你对亲密有期待，但也很在意自主权。靠得太近时可能想要一点空间，距离太远时又会重新确认彼此的连接。',strength:'你能够同时看到亲密与独立的重要性，对关系中的边界问题有自己的思考。',blind:'如果靠近和退开没有被解释，对方可能感到忽冷忽热，而你自己也容易陷入拉扯。',advice:'当你需要空间时，给出清晰而温和的说明；当你想靠近时，也允许自己主动表达。',traits:['亲密与自主并重','边界敏感','节奏多变']},
+{id:'meteor',n:'流星型',en:'THE METEOR',group:'风场系',tone:'#c6a7a2',tag:'容易被瞬间点亮，珍惜心动与浪漫的光。',desc:'你对氛围、惊喜和情感瞬间比较敏锐。一个特别的眼神、一段深夜对话或一次意外的默契，都可能让你记很久。',strength:'你有浪漫感知力，愿意创造值得记住的时刻，也能让关系保有想象力和惊喜。',blind:'心动的强度不总等于关系的适配度。过于关注高光时刻，可能忽略长期相处中的价值观和行动。',advice:'允许自己为瞬间心动，也给时间一点位置。观察一个人如何持续对待你，和他如何制造惊喜同样重要。',traits:['浪漫感知','容易心动','重视体验']}
+];
+const questions=[
+{cat:'关系表达',title:'你有一件开心的小事，第一反应通常是？',scene:'刚结束忙碌的一天，路上发生了一件让你忍不住微笑的小事。你想到一个最近常联系的人。',a:[['立刻发消息分享，想让对方也参与我的快乐。','sun',2,'meteor',1],['先记下来，等见面时再慢慢讲给对方听。','mist',2,'deep',1],['想了想，觉得这件事留给自己也很好。','star',2,'eclipse',1],['希望对方先来找我，再自然地聊起这件事。','tide',2,'kite',1]]},
+{cat:'关系表达',title:'当你很喜欢一个人时，你更像哪种状态？',scene:'你们的关系正在慢慢升温，还没有明确说破。',a:[['喜欢就会主动创造见面和聊天的机会。','sun',2,'meteor',1],['默默记住对方的习惯，用细节表达在意。','mist',2,'deep',1],['先观察很久，确认安全之后才会靠近。','eclipse',2,'deep',1],['享受暧昧的流动，不急着定义关系。','wind',2,'meteor',1]]},
+{cat:'关系表达',title:'对方认真夸奖你时，你通常会？',scene:'一次普通的相处结束后，对方突然说：“和你在一起真的很舒服。”',a:[['自然接住，也告诉对方自己很开心。','sun',2,'storm',1],['有点害羞，但会记住这句话很久。','mist',2,'deep',1],['表面平静，心里反复回味。','eclipse',2,'tide',1],['开个玩笑带过去，不太习惯被注视。','star',2,'fogsea',1]]},
+{cat:'关系表达',title:'你更容易被哪一种爱意打动？',scene:'假设对方同样真诚，以下哪种表达最能让你感受到在意？',a:[['直接说喜欢，也愿意把关系讲清楚。','sun',2,'storm',1],['记住我的小习惯，在日常里照顾我。','mist',2,'deep',1],['愿意和我聊很深的话题，理解我的想法。','aurora',2,'deep',1],['尊重我的节奏，不用占有来证明爱。','star',2,'wind',1]]},
+{cat:'关系表达',title:'你会怎样处理一段没有说出口的喜欢？',scene:'你和某个人相处愉快，但始终没有确认彼此的心意。',a:[['找一个合适的时机表达，不想一直猜。','sun',2,'storm',1],['继续相处，用稳定的行动慢慢靠近。','mist',2,'deep',1],['把感受收好，等自己更确定再说。','eclipse',2,'star',1],['享受当下，不希望太快打破微妙氛围。','meteor',2,'wind',1]]},
+{cat:'情感依恋',title:'喜欢的人比平时晚了很久才回复消息，你会？',scene:'你原本有很多事情想分享，手机却一直没有动静。',a:[['继续做自己的事，等对方有空再聊。','star',2,'wind',1],['忍不住反复看手机，猜是不是发生了什么。','tide',2,'fogsea',1],['也先不联系，想看看对方会不会主动。','kite',2,'eclipse',1],['直接问问对方是不是在忙，不喜欢猜。','sun',2,'storm',1]]},
+{cat:'情感依恋',title:'关系进入稳定期后，你最希望保留什么？',scene:'你们已经熟悉彼此，不再像刚认识时那样时时刻刻聊天。',a:[['稳定的回应和明确的承诺。','deep',2,'tide',1],['一起做新鲜的事，持续发现彼此。','wind',2,'meteor',1],['各自有生活，也能自在地分享日常。','star',2,'kite',1],['仍然有深入交流和精神上的靠近。','aurora',2,'deep',1]]},
+{cat:'情感依恋',title:'一次分别之后，你通常会？',scene:'和在意的人度过愉快的一天，回到各自的生活。',a:[['很快发消息说今天很开心，期待下次见面。','sun',2,'tide',1],['把今天的小细节记在心里，慢慢回味。','deep',2,'mist',1],['很快回到自己的节奏，不觉得需要额外确认。','star',2,'wind',1],['有点失落，会想念刚才的亲密感。','tide',2,'meteor',1]]},
+{cat:'情感依恋',title:'当对方需要独处时，你更可能怎么理解？',scene:'对方说最近想留一个晚上自己待着，不是因为你们之间出了问题。',a:[['理解，每个人都需要自己的空间。','star',2,'wind',1],['理智上理解，情绪上还是会有点失落。','tide',2,'kite',1],['会确认是不是发生了什么，再放心给空间。','fogsea',2,'deep',1],['觉得很正常，也会安排自己的事情。','wind',2,'star',1]]},
+{cat:'情感依恋',title:'什么最容易让你感到关系正在变远？',scene:'没有发生争吵，只是最近相处出现了一些变化。',a:[['对方不再主动分享日常。','tide',2,'mist',1],['重要的事不再愿意和我讨论。','deep',2,'aurora',1],['彼此开始干涉个人选择和生活。','star',2,'wind',1],['遇到问题时，对方总是回避沟通。','storm',2,'sun',1]]},
+{cat:'情绪调节',title:'发生误会时，你的第一反应是？',scene:'一句话被对方理解错了，气氛突然变得有些僵。',a:[['尽快解释清楚，不想让误会过夜。','storm',2,'sun',1],['先缓一缓，整理好情绪再沟通。','eclipse',2,'deep',1],['会反复想自己是不是哪里表达得不够好。','fogsea',2,'tide',1],['希望双方都冷静，不急着分出对错。','star',2,'aurora',1]]},
+{cat:'情绪调节',title:'你难过的时候，更希望对方怎样做？',scene:'你遇到了一件不顺心的事，但还没有主动提起。',a:[['直接问我怎么了，给我一个表达的入口。','sun',2,'tide',1],['陪在身边，做些实际的小事。','mist',2,'deep',1],['给我一点空间，等我准备好再说。','star',2,'eclipse',1],['认真听我讲，和我一起梳理事情。','aurora',2,'storm',1]]},
+{cat:'情绪调节',title:'情绪很满的时候，你通常会？',scene:'一件事让你明显感到委屈、愤怒或失望。',a:[['当下就表达出来，不想压着。','storm',2,'sun',1],['先独自消化，等情绪平稳再谈。','eclipse',2,'deep',1],['找信任的人聊聊，弄清自己在意什么。','aurora',2,'mist',1],['暂时转移注意力，等情绪自然过去。','star',2,'wind',1]]},
+{cat:'情绪调节',title:'当你发现自己误解了对方，你会？',scene:'后来你发现事情并不是自己想的那样。',a:[['坦率承认，尽快把话说开。','sun',2,'storm',1],['有点不好意思，但会用行动修复。','mist',2,'deep',1],['先弄清楚误会从哪里产生，再谈感受。','aurora',2,'eclipse',1],['不太愿意提起，希望事情自然翻篇。','fogsea',2,'star',1]]},
+{cat:'情绪调节',title:'你最难处理哪一种情绪时刻？',scene:'想象关系里出现以下情况，哪一种最容易让你不知所措？',a:[['对方情绪激烈，要求立刻给出回应。','eclipse',2,'star',1],['对方突然冷淡，却不解释原因。','tide',2,'fogsea',1],['两个人想法不同，需要长期磨合。','aurora',2,'deep',1],['关系太过平静，缺少新鲜体验。','meteor',2,'wind',1]]},
+{cat:'关系自主',title:'你理想中的亲密关系，更接近？',scene:'不考虑现实条件，只想象一种让你舒服的长期相处方式。',a:[['高频分享，生活里自然有彼此的位置。','tide',2,'mist',1],['深度陪伴，重要决定愿意一起商量。','deep',2,'aurora',1],['彼此独立，想见面时能自在相聚。','star',2,'wind',1],['共同探索，保持变化和新鲜感。','wind',2,'meteor',1]]},
+{cat:'关系自主',title:'如果伴侣想了解你所有的社交动态，你会？',scene:'对方并非恶意，只是希望知道你每天和谁在一起。',a:[['愿意分享，但也希望信任是基础。','sun',2,'star',1],['觉得亲密就应该坦诚，愿意多说一些。','mist',2,'deep',1],['会感到边界被触碰，需要说明自己的空间。','star',2,'kite',1],['先理解对方为什么在意，再一起商量边界。','aurora',2,'kite',1]]},
+{cat:'关系自主',title:'当你想独自待一会儿，你会怎么说？',scene:'你很喜欢对方，但今天确实需要一点独处时间。',a:[['直接说明原因，并约好下次见面。','sun',2,'star',1],['担心对方多想，先解释很多。','tide',2,'fogsea',1],['自然地说自己想休息，不觉得需要过度解释。','wind',2,'star',1],['不太会说出口，可能慢慢减少互动。','kite',2,'eclipse',1]]},
+{cat:'关系自主',title:'你如何看待伴侣拥有自己的兴趣圈？',scene:'对方有一群你不太熟悉的朋友，也有投入很多时间的爱好。',a:[['很支持，彼此都应该有完整生活。','star',2,'wind',1],['支持，但也希望留出稳定的共同时间。','deep',2,'tide',1],['会有一点在意，希望被自然地介绍和接纳。','tide',2,'mist',1],['觉得这是了解对方新世界的机会。','aurora',2,'wind',1]]},
+{cat:'关系自主',title:'你更愿意为关系做出哪种调整？',scene:'两个人的生活节奏不完全相同，需要找到新的平衡。',a:[['主动协调时间，让彼此都能参与。','sun',2,'mist',1],['调整一些习惯，维持长期稳定。','deep',2,'tide',1],['明确边界，找到双方都舒服的距离。','star',2,'kite',1],['一起尝试新安排，不被旧模式限制。','wind',2,'aurora',1]]},
+{cat:'精神连接',title:'一次聊天让你真正心动，通常因为？',scene:'你们聊了很久，话题从日常慢慢走向更深的地方。',a:[['对方坦诚表达欣赏，让我感到被选择。','sun',2,'meteor',1],['对方记得我说过的细节。','mist',2,'deep',1],['我们对世界有相似又有趣的理解。','aurora',2,'deep',1],['对方让我感到轻松，不需要刻意表现。','star',2,'wind',1]]},
+{cat:'精神连接',title:'你更想和喜欢的人一起完成什么？',scene:'有一段完整的空闲时间，可以一起安排。',a:[['去一个特别的地方，留下共同回忆。','meteor',2,'wind',1],['在家做饭、散步，过普通的一天。','mist',2,'deep',1],['聊彼此的过去、未来和价值观。','aurora',2,'deep',1],['各自做喜欢的事，也享受同处一室。','star',2,'kite',1]]},
+{cat:'精神连接',title:'你会被哪一种特质持续吸引？',scene:'外貌和初始好感已经不是重点，你开始了解对方的内在。',a:[['真诚坦率，言行一致。','deep',2,'sun',1],['温柔细致，能照顾他人感受。','mist',2,'tide',1],['思想独特，有自己的精神世界。','aurora',2,'star',1],['有趣自由，愿意不断探索生活。','wind',2,'meteor',1]]},
+{cat:'精神连接',title:'你希望重要的人如何记住你？',scene:'如果对方要用一句话描述你，你最希望是哪一种？',a:[['和你在一起，总是很明亮。','sun',2,'meteor',1],['你总能注意到别人没发现的细节。','mist',2,'fogsea',1],['你有一个很深、很特别的内心世界。','deep',2,'aurora',1],['你始终忠于自己，不被关系定义。','star',2,'wind',1]]},
+{cat:'浪漫与心动',title:'哪一种瞬间最容易让你记很久？',scene:'不是盛大的仪式，只是一个普通日子里的小片段。',a:[['对方在人群中第一眼就看向我。','meteor',2,'sun',1],['对方默默替我记住了一件小事。','mist',2,'deep',1],['一次聊天，我们突然理解了彼此。','aurora',2,'deep',1],['一起安静看风景，不说话也舒服。','star',2,'tide',1]]},
+{cat:'浪漫与心动',title:'如果一段关系缺少惊喜，你会？',scene:'相处很稳定，但最近没有太多特别的时刻。',a:[['主动安排一次约会，重新制造仪式感。','sun',2,'meteor',1],['觉得稳定本身就很珍贵。','deep',2,'mist',1],['希望一起探索新的兴趣和话题。','wind',2,'aurora',1],['会怀念刚开始时那种强烈心动。','meteor',2,'tide',1]]},
+{cat:'浪漫与心动',title:'你如何看待“命中注定”的感觉？',scene:'某次相遇让你觉得巧合得不可思议。',a:[['相信感觉，也愿意主动把缘分变成现实。','meteor',2,'sun',1],['觉得真正重要的是之后持续的选择。','deep',2,'star',1],['相信人与人之间会有罕见的精神共鸣。','aurora',2,'fogsea',1],['不急着定义，享受未知带来的可能。','wind',2,'kite',1]]},
+{cat:'浪漫与心动',title:'收到一份意料之外的礼物，你最在意？',scene:'对方送来一件不贵重、但明显花了心思的礼物。',a:[['对方当面表达心意的那个瞬间。','sun',2,'meteor',1],['礼物里藏着只有我们知道的小细节。','mist',2,'deep',1],['它代表对方真的理解我的喜好。','aurora',2,'mist',1],['它不需要昂贵，也不附带任何期待。','star',2,'wind',1]]},
+{cat:'浪漫与心动',title:'如果关系是一种天气，你最希望它是什么？',scene:'凭直觉选择，不需要考虑哪一种更理想。',a:[['晴朗温暖，情绪可以自由表达。','sun',2,'mist',1],['深海平静，时间越久越有重量。','deep',2,'tide',1],['夜空辽阔，彼此拥有精神世界。','aurora',2,'star',1],['风自由流动，总有新的风景。','wind',2,'meteor',1]]},
+{cat:'关系选择',title:'面对一次重要的关系决定，你通常会？',scene:'你们需要决定是否进入下一阶段，但双方节奏不太一致。',a:[['把自己的想法说清楚，推动讨论。','storm',2,'sun',1],['认真观察长期相处是否稳定可靠。','deep',2,'eclipse',1],['给彼此时间，不想被期限推着走。','star',2,'kite',1],['先体验下一阶段，再根据感受调整。','wind',2,'meteor',1]]},
+{cat:'关系选择',title:'当你发现两个人有无法忽视的差异，你会？',scene:'你们喜欢彼此，但在某个重要问题上看法不同。',a:[['坦诚讨论，看看能不能找到共同方案。','aurora',2,'storm',1],['先确认差异是否触及底线和承诺。','deep',2,'star',1],['尊重不同，不要求所有事情都一致。','wind',2,'kite',1],['会有些失落，需要时间消化。','fogsea',2,'tide',1]]},
+{cat:'关系选择',title:'你认为一段关系真正可靠的信号是？',scene:'热烈的表达、浪漫的时刻都很美好，但你想判断长期可能性。',a:[['愿意清晰沟通，不让对方长期猜测。','sun',2,'storm',1],['长期言行一致，遇到困难也不轻易逃开。','deep',2,'mist',1],['尊重彼此的边界和独立选择。','star',2,'wind',1],['愿意理解彼此的变化，一起成长。','aurora',2,'tide',1]]}
+];
+let idx=0,answers=Array(questions.length).fill(-1),lastResult=null;
+function renderTypes(){document.getElementById('typegrid').innerHTML=types.map((t,i)=>`<div class="type" style="--tone:${t.tone}"><div class="num">${String(i+1).padStart(2,'0')} / ${t.group}</div><h3>${t.n}</h3><p>${t.tag}</p></div>`).join('')}
+// 兑换码可在此处修改；纯静态网页仅提供访问门槛，不适合作为高安全级别的付费验证。
+const REDEEM_CODE='RWS2026';
+function show(id){['access','home','quiz','result'].forEach(x=>document.getElementById(x).classList.toggle('hide',x!==id));window.scrollTo({top:0,behavior:'smooth'})}
+function redeemAccess(event){if(event)event.preventDefault();const input=document.getElementById('redeemInput');const error=document.getElementById('gateError');if(input.value.trim().toUpperCase()===REDEEM_CODE){try{sessionStorage.setItem('rws_access_granted','1')}catch(e){}error.textContent='';show('home');return false}error.textContent='兑换码不正确，请检查后重新输入。';input.focus();input.select();return false}
+function startTest(){idx=0;answers=Array(questions.length).fill(-1);show('quiz');renderQuestion()}
+function renderQuestion(){
+ const q=questions[idx];document.getElementById('counter').textContent=`${String(idx+1).padStart(2,'0')} / ${questions.length}`;
+ document.getElementById('progress').style.width=((idx+1)/questions.length*100)+'%';
+ document.getElementById('category').textContent='情感采样 · '+q.cat;
+ document.getElementById('qtitle').textContent=q.title;document.getElementById('qscene').textContent=q.scene;
+ document.getElementById('answers').innerHTML=q.a.map((a,i)=>`<button class="answer ${answers[idx]===i?'selected':''}" onclick="choose(${i})"><span class="letter">${'ABCD'[i]}</span><span>${a[0]}</span></button>`).join('');
+ document.getElementById('prev').disabled=idx===0;document.getElementById('prev').style.opacity=idx===0?.35:1;
+ document.getElementById('next').textContent=idx===questions.length-1?'生成我的气候报告 →':'下一题 →';
+ document.getElementById('autosave').textContent=answers[idx]===-1?'选择最接近你自然反应的选项':'已记录本题选择';
+}
+function choose(i){answers[idx]=i;renderQuestion()}
+function nextQuestion(){if(answers[idx]===-1){document.getElementById('autosave').textContent='请先选择一个最接近你的选项';return}if(idx<questions.length-1){idx++;renderQuestion()}else calculate()}
+function previousQuestion(){if(idx>0){idx--;renderQuestion()}}
+function calculate(){
+ const scores=Object.fromEntries(types.map(t=>[t.id,0]));
+ questions.forEach((q,i)=>{const a=q.a[answers[i]];scores[a[1]]+=a[2];scores[a[3]]+=a[4]});
+ // A mild prior keeps the distribution stable; softmax produces a compositional profile.
+ const vals=types.map(t=>({type:t,raw:scores[t.id]})).sort((a,b)=>b.raw-a.raw);
+ const max=Math.max(...vals.map(v=>v.raw));const temp=5.5;
+ const exps=vals.map(v=>Math.exp((v.raw-max)/temp));const sum=exps.reduce((a,b)=>a+b,0);
+ vals.forEach((v,i)=>v.pct=exps[i]/sum*100);
+ let floors=vals.map(v=>Math.floor(v.pct));let remain=100-floors.reduce((a,b)=>a+b,0);
+ vals.map((v,i)=>({i,frac:v.pct-floors[i]})).sort((a,b)=>b.frac-a.frac).slice(0,remain).forEach(x=>floors[x.i]++);
+ vals.forEach((v,i)=>v.pct=floors[i]);vals.sort((a,b)=>b.pct-a.pct);
+ lastResult=vals;renderResult(vals);show('result');
+}
+function renderResult(vals){
+ const a=vals[0],b=vals[1],c=vals[2],t=a.type;
+ document.getElementById('rname').textContent=t.n;document.getElementById('ren').textContent=t.en;
+ document.getElementById('tagline').textContent=t.tag;
+ document.getElementById('mainpct').textContent=a.pct+'%';document.getElementById('mainname').textContent=t.n;
+ document.getElementById('secondpct').textContent=b.pct+'%';document.getElementById('secondname').textContent=b.type.n;
+ document.getElementById('description').textContent=t.desc;
+ document.getElementById('strength').textContent=t.strength;
+ document.getElementById('blind').textContent=t.blind;
+ document.getElementById('advice').textContent=t.advice;
+ document.getElementById('traits').innerHTML=t.traits.map(x=>`<span class="pill">${x}</span>`).join('');
+ document.getElementById('combo').textContent=`你的主导气候是${t.n}，辅助气候是${b.type.n}。${t.n}为你提供了主要的关系反应底色，而${b.type.n}则可能在特定情境中补充另一种表达方式。第三倾向${c.type.n}（${c.pct}%）也值得留意：它可能在压力、心动或关系变化时更容易显现。人格组合不是固定命运，而是一种观察自己的角度。`;
+ document.getElementById('bars').innerHTML=vals.slice(0,6).map(v=>`<div class="barrow"><span>${v.type.n}</span><div class="bar"><i style="width:${v.pct}%"></i></div><b>${v.pct}%</b></div>`).join('');
+}
+function copyResult(){if(!lastResult)return;const a=lastResult[0],b=lastResult[1],t=a.type;const txt=`关系气象局｜我的情感气候是${t.n}（${a.pct}%），辅助气候：${b.type.n}（${b.pct}%）。${t.tag}\n来测测你的关系天气。`;if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>alert('结果摘要已复制'))}else{prompt('复制以下结果',txt)}}
+function restart(){show('home');lastResult=null}
+renderTypes();
+try{if(sessionStorage.getItem('rws_access_granted')==='1')show('home');else show('access')}catch(e){show('access')}
+</script>
+</body>
+</html>
